@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>抖音创作发布台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span>D</span><span>Y</span></div>
+        <div class="brand-copy"><strong>创作发布台</strong><span>CREATOR STUDIO</span></div>
+      </div>
+
+      <nav class="nav-list" aria-label="主导航">
+        <button class="nav-item active" data-nav="compose" type="button"><i data-lucide="sparkles"></i><span>AI 创作</span></button>
+        <button class="nav-item" data-nav="knowledge" type="button"><i data-lucide="library"></i><span>知识库</span></button>
+        <button class="nav-item" data-nav="settings" type="button"><i data-lucide="settings-2"></i><span>AI 设置</span></button>
+        <button class="nav-item" data-nav="about" type="button"><i data-lucide="circle-help"></i><span>使用说明</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="creator-entry" id="browser-toggle" type="button" aria-expanded="false">
+          <span class="creator-entry-icon"><i data-lucide="external-link"></i></span>
+          <span class="creator-entry-copy"><small>抖音创作者中心</small><strong id="browser-toggle-label">打开官方发布页</strong></span>
+          <i class="creator-entry-arrow" data-lucide="chevron-right"></i>
+        </button>
+        <section class="verification-notice" id="verification-notice" hidden>
+          <strong>需要安全验证</strong>
+          <p>请在创作者中心完成验证。</p>
+          <button class="sidebar-action" type="button" data-open-creator>去验证</button>
+        </section>
+        <div class="sidebar-foot"><span class="status-light"></span><span id="sidebar-browser-state">本地服务 · 未连接</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-title">
+          <p class="eyebrow">LOCAL CREATOR DESK</p>
+          <h1 id="page-title">AI 创作</h1>
+        </div>
+        <section class="header-status" aria-label="发布状态">
+          <div class="status-summary">
+            <span>发布状态</span>
+            <strong id="draft-state">待开始</strong>
+          </div>
+          <div class="status-flow">
+            <div class="status-step" data-step="info">
+              <span class="step-number">01</span>
+              <div><strong>基础信息</strong><small id="info-state">等待生成</small></div>
+            </div>
+            <div class="status-connector"></div>
+            <div class="status-step" data-step="assets">
+              <span class="step-number">02</span>
+              <div><strong>图片素材</strong><small id="assets-state">0 张图片</small></div>
+            </div>
+            <div class="status-connector"></div>
+            <div class="status-step" data-step="official">
+              <span class="step-number">03</span>
+              <div><strong>官方发布页</strong><small id="official-state">未打开</small></div>
+            </div>
+          </div>
+          <div class="status-message">
+            <span class="check-icon" id="check-icon"><i data-lucide="check"></i></span>
+            <span id="publish-hint">填写创作简报后生成基础信息。</span>
+          </div>
+        </section>
+        <div class="top-actions">
+          <span class="connection-chip" id="connection-chip"><i></i><span>本地工作台</span></span>
+          <button class="ghost-button compact-button" id="clear-form" type="button"><i data-lucide="eraser"></i><span>清空表单</span></button>
+          <button class="primary-button compact-button" type="button" data-open-creator><i data-lucide="external-link"></i><span>创作者中心</span></button>
+        </div>
+      </header>
+
+      <section class="notice" id="notice" role="status" aria-live="polite" hidden>
+        <div class="notice-icon">!</div>
+        <div class="notice-copy"><strong id="notice-title">提示</strong><p id="notice-text"></p></div>
+        <button class="notice-close" id="notice-close" type="button" aria-label="关闭提示"><i data-lucide="x"></i></button>
+      </section>
+
+      <section class="page-section compose-page" data-section="compose">
+        <div class="workspace-grid">
+          <div class="primary-column">
+            <section class="panel brief-panel">
+              <div class="panel-heading">
+                <div class="panel-heading-title">
+                  <span class="section-index">01</span>
+                  <div><h2>创作简报</h2><p>先选热点，再补充事实与画面方向，一次生成完整作品。</p></div>
+                </div>
+                <div class="mode-switch" role="tablist" aria-label="创作模式">
+                  <button class="mode-tab active" data-mode="generate" type="button" role="tab" aria-selected="true"><i data-lucide="wand-sparkles"></i><span>无图生图生文</span></button>
+                  <button class="mode-tab" data-mode="existing" type="button" role="tab" aria-selected="false"><i data-lucide="image-up"></i><span>有图生文</span></button>
+                </div>
+              </div>
+
+              <section class="hot-radar" aria-labelledby="hot-radar-title">
+                <div class="hot-radar-head">
+                  <div class="hot-radar-copy">
+                    <span class="hot-radar-kicker">TRENDING NOW</span>
+                    <div class="hot-radar-title-row">
+                      <strong id="hot-radar-title">热点雷达</strong>
+                      <span class="hot-radar-count" id="trend-count">尚未加载</span>
+                      <span class="hot-radar-cache"><i data-lucide="database"></i>本地保留</span>
+                      <div class="trend-scroll-actions" aria-label="浏览热点">
+                        <button class="trend-scroll-button" id="trend-prev" type="button" aria-label="向左浏览热点" title="向左浏览热点"><i data-lucide="chevron-left"></i></button>
+                        <button class="trend-scroll-button" id="trend-next" type="button" aria-label="向右浏览热点" title="向右浏览热点"><i data-lucide="chevron-right"></i></button>
+                      </div>
+                    </div>
+                    <div class="hot-radar-statusline"><i data-lucide="clock-3"></i><div class="brief-footnote" id="trend-status">尚未检索热点；结果会保存在本地，直到再次检索时覆盖。</div></div>
+                  </div>
+                  <div class="hot-radar-controls">
+                    <label class="inline-input" for="trend-direction"><i data-lucide="compass"></i><input id="trend-direction" placeholder="热点方向：生活方式 / 科技 / 美食"></label>
+                    <button class="ghost-button" id="fetch-trends" type="button"><i data-lucide="flame"></i><span>检索实时热点</span></button>
+                  </div>
+                </div>
+                <div class="trend-list" id="trend-list" hidden></div>
+              </section>
+
+              <div class="brief-grid">
+                <div class="brief-input">
+                  <div class="brief-fields">
+                    <div class="brief-field">
+                      <div class="brief-field-head">
+                        <span class="brief-step">01</span>
+                        <div class="brief-field-title"><label for="idea-input">热点事实与讨论点</label><span>面向作者 · 事实、冲突与讨论方向</span></div>
+                        <button class="ai-action brief-ai-action" data-field="idea" type="button"><i data-lucide="sparkles"></i><span>AI 改写</span></button>
+                      </div>
+                      <textarea id="idea-input" rows="5" maxlength="500" placeholder="例如：事件经过、已核实的数据、争议焦点，以及希望观众讨论的问题。"></textarea>
+                      <div class="brief-field-foot"><span>事件事实 · 讨论方向 · 最多 500 字</span><span class="brief-count" id="idea-count">0 / 500 字</span></div>
+                    </div>
+                    <div class="brief-field" id="image-brief-field">
+                      <div class="brief-field-head">
+                        <span class="brief-step">02</span>
+                        <div class="brief-field-title"><label for="image-brief-input">生图提示词</label><span>画面主体、场景、镜头与统一风格</span></div>
+                        <button class="ai-action brief-ai-action" data-field="imageBrief" type="button"><i data-lucide="sparkles"></i><span>AI 改写</span></button>
+                      </div>
+                      <textarea id="image-brief-input" rows="5" maxlength="500" placeholder="例如：清晨城市街道，低机位跟拍行人，树影与暖色晨光，纪实摄影质感，九张保持统一风格。"></textarea>
+                      <div class="brief-field-foot"><span>统一视觉设定 · 连续画面 · 最多 500 字</span><span class="brief-count" id="image-brief-count">0 / 500 字</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <aside class="brief-settings">
+                  <div class="settings-heading"><div><strong>生成配置</strong><span id="mode-caption">AI 生成 1 - 9 张图片</span></div><i data-lucide="sliders-horizontal"></i></div>
+                  <div class="settings-library">
+                    <label class="field-label" for="library-select">参考知识库 <span>可选</span></label>
+                    <select class="select-control" id="library-select"><option value="">不使用知识库</option></select>
+                    <small class="settings-help">参与事实边界、品牌语气、固定表述与选题偏好，不替代联网核对。</small>
+                  </div>
+                  <div class="option-grid">
+                    <div id="count-setting"><label class="field-label" for="image-count">图片数量</label><select class="select-control" id="image-count"></select></div>
+                    <div id="size-setting">
+                      <label class="field-label" for="image-size">图片尺寸 <span>推荐 9:16</span></label>
+                      <select class="select-control" id="image-size">
+                        <option value="1080x1920">9:16 · 1080×1920</option>
+                        <option value="1080x1440">3:4 · 1080×1440</option>
+                        <option value="1080x1350">4:5 · 1080×1350</option>
+                        <option value="1024x1536">2:3 · 1024×1536</option>
+                        <option value="1024x1024">1:1 · 1024×1024</option>
+                        <option value="1440x1080">4:3 · 1440×1080</option>
+                        <option value="1536x1024">3:2 · 1536×1024</option>
+                        <option value="1920x1080">16:9 · 1920×1080</option>
+                      </select>
+                    </div>
+                  </div>
+                  <section class="generation-status" id="generation-status" hidden>
+                    <div class="generation-status-main">
+                      <span class="generation-status-icon"><i data-lucide="activity"></i></span>
+                      <div><strong id="generation-status-title">生成任务</strong><p id="generation-status-detail"></p></div>
+                    </div>
+                    <div class="generation-status-actions">
+                      <button class="text-action" id="retry-text-generation" type="button" hidden><i data-lucide="refresh-cw"></i><span>重试文案</span></button>
+                    </div>
+                  </section>
+                  <button class="primary-button block-button" id="generate-basics" type="button" disabled><i data-lucide="sparkles"></i><span>生成作品图文</span></button>
+                </aside>
+              </div>
+            </section>
+
+            <section class="panel copy-panel">
+              <div class="panel-heading">
+                <div class="panel-heading-title">
+                  <span class="section-index">02</span>
+                  <div><h2>基础信息</h2><p>字段与抖音图文发布页一致，每个字段都可以单独改写。</p></div>
+                </div>
+                <span class="panel-tag">官方字段</span>
+              </div>
+
+              <div class="composer">
+                <div class="field-block title-block">
+                  <div class="field-bar">
+                    <label class="field-label" for="title-input">作品标题 <span>最多 20 字</span></label>
+                    <button class="ai-action" data-field="title" type="button"><i data-lucide="sparkles"></i><span>AI 改写</span></button>
+                  </div>
+                  <input class="composer-input title-input" id="title-input" maxlength="20" placeholder="添加作品标题">
+                  <div class="field-meta"><span>显示在作品顶部</span><span class="counter" id="title-count">0 / 20</span></div>
+                </div>
+
+                <div class="field-block description-block">
+                  <div class="field-bar">
+                    <label class="field-label" for="description-input">作品描述 <span>最多 500 字，自然分段</span></label>
+                    <button class="ai-action" data-field="description" type="button"><i data-lucide="sparkles"></i><span>AI 改写</span></button>
+                  </div>
+                  <textarea id="description-input" maxlength="500" rows="7" placeholder="用短段落写清事实、影响与讨论点。"></textarea>
+                  <div class="composer-footer">
+                    <div class="inline-actions">
+                      <button class="inline-action" id="add-topic" type="button"># 添加话题</button>
+                      <button class="inline-action" id="mention-friends" type="button">@ 好友</button>
+                    </div>
+                    <span class="counter" id="description-count">0 / 500</span>
+                  </div>
+                </div>
+
+                <div class="field-block topic-block">
+                  <div class="field-bar">
+                    <label class="field-label" for="hashtags-input">话题 <span>最多 5 个</span></label>
+                    <button class="ai-action" data-field="hashtags" type="button"><i data-lucide="sparkles"></i><span>AI 改写</span></button>
+                  </div>
+                  <input class="composer-input" id="hashtags-input" maxlength="300" placeholder="#话题1 #话题2">
+                  <div class="topic-meta"><div class="draft-source" id="draft-source">尚未生成内容</div><span class="counter" id="hashtags-count">0 / 5</span></div>
+                </div>
+              </div>
+
+              <div class="music-setting">
+                <span class="setting-icon"><i data-lucide="music-2"></i></span>
+                <div class="setting-copy"><strong>作品配乐</strong><span id="music-help">等待 AI 生成</span></div>
+                <div class="music-field">
+                  <input class="input-control" id="music-input" maxlength="100" placeholder="歌曲名 · 歌手">
+                  <button class="ai-action" data-field="music" type="button"><i data-lucide="sparkles"></i><span>AI 改写</span></button>
+                </div>
+                <button class="ghost-button" id="choose-music" type="button"><i data-lucide="music-2"></i><span>应用配乐</span></button>
+                <p class="music-reason" id="music-reason" hidden></p>
+              </div>
+            </section>
+          </div>
+
+          <aside class="side-column">
+            <section class="panel asset-panel">
+              <div class="asset-heading">
+                <div class="asset-heading-main">
+                  <div class="panel-heading-title"><span class="section-index">03</span><div><h2>作品素材</h2></div></div>
+                  <button class="icon-text-button" id="add-images" type="button"><i data-lucide="image-plus"></i><span>添加</span></button>
+                </div>
+                <p id="asset-help">可选参考图，生成后自动替换为 AI 图片</p>
+              </div>
+              <div class="asset-grid" id="asset-list" role="grid" aria-label="作品图片九宫格"></div>
+              <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+              <div class="asset-footer"><span id="asset-count">尚未添加图片</span><button class="text-button" id="remove-all-images" type="button" hidden>清空素材</button></div>
+              <div class="cover-setting" id="cover-control" hidden>
+                <div class="setting-copy"><strong>封面设置</strong></div>
+                <select id="cover-index" aria-label="选择封面图片"></select>
+              </div>
+            </section>
+
+            <section class="panel publish-settings">
+              <div class="panel-heading">
+                <div class="panel-heading-title"><span class="section-index">04</span><div><h2>发布设置</h2><p>自动填入官方页面，提交仍由你完成。</p></div></div>
+              </div>
+              <fieldset class="setting-group">
+                <legend>谁可以看</legend>
+                <div class="choice-list three-column">
+                  <label class="choice"><input type="radio" name="visibility" value="private"><span><i data-lucide="eye-off"></i>仅自己</span></label>
+                  <label class="choice"><input type="radio" name="visibility" value="friends"><span><i data-lucide="users"></i>好友</span></label>
+                  <label class="choice"><input type="radio" name="visibility" value="public" checked><span><i data-lucide="globe-2"></i>公开</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="setting-group">
+                <legend>自主声明</legend>
+                <select class="select-control declaration-select" id="declaration-select">
+                  <option value="ai" selected>内容由AI生成</option>
+                  <option value="none">无自主声明</option>
+                </select>
+              </fieldset>
+              <fieldset class="setting-group">
+                <legend>保存权限</legend>
+                <div class="choice-list two-column">
+                  <label class="choice"><input type="radio" name="allow-save" value="true"><span><i data-lucide="download"></i>允许</span></label>
+                  <label class="choice"><input type="radio" name="allow-save" value="false" checked><span><i data-lucide="ban"></i>不允许</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="setting-group">
+                <legend>发布时间</legend>
+                <div class="choice-list two-column">
+                  <label class="choice"><input type="radio" name="publish-mode" value="now" checked><span><i data-lucide="send"></i>立即发布</span></label>
+                  <label class="choice"><input type="radio" name="publish-mode" value="scheduled"><span><i data-lucide="calendar-clock"></i>定时发布</span></label>
+                </div>
+                <input class="input-control datetime-input" id="schedule-time" type="datetime-local" hidden>
+              </fieldset>
+            </section>
+          </aside>
+        </div>
+
+        <div class="publish-bar">
+          <div class="publish-note"><i data-lucide="shield-check"></i><span>默认人工确认，也可一键全自动发布</span></div>
+          <div class="bar-actions">
+            <button class="ghost-button auto-publish-button" id="auto-publish" type="button"><i data-lucide="wand-sparkles"></i><span>一键自动发布</span></button>
+            <button class="primary-button publish-button" id="fill-creator" type="button" disabled><i data-lucide="send"></i><span>填入官方发布页</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" data-section="knowledge" hidden>
+        <div class="page-heading">
+          <div><p class="eyebrow">LOCAL KNOWLEDGE</p><h2>知识库</h2><p>作为事实边界、品牌语气、固定表述和选题偏好参与规划与全部字段改写；不会替代联网事实核对。</p></div>
+          <button class="primary-button compact-button" id="new-library" type="button"><i data-lucide="plus"></i><span>新建知识库</span></button>
+        </div>
+        <div class="knowledge-layout">
+          <section class="panel library-panel">
+            <div class="panel-heading"><div class="panel-heading-title"><span class="section-index">01</span><div><h2>资料集合</h2><p>按主题组织参考文档。</p></div></div></div>
+            <div id="library-list" class="library-list"></div>
+            <div class="empty-state compact-empty" id="library-empty">还没有知识库。</div>
+          </section>
+          <section class="panel knowledge-editor">
+            <div class="panel-heading">
+              <div><h2 id="knowledge-title">选择一个知识库</h2><p>支持 TXT、Markdown、JSON、CSV，或直接粘贴文本。</p></div>
+              <button class="text-button" id="delete-library" type="button" hidden><i data-lucide="trash-2"></i><span>删除知识库</span></button>
+            </div>
+            <div id="document-editor" hidden>
+              <div class="editor-grid-two">
+                <div><label class="field-label" for="document-name">文档名称</label><input class="input-control" id="document-name" placeholder="例如：品牌介绍"></div>
+                <div><label class="field-label" for="document-file">导入文件</label><input class="input-control file-input" id="document-file" type="file" accept=".txt,.md,.json,.csv,text/plain,text/markdown,application/json,text/csv"></div>
+              </div>
+              <label class="field-label field-gap" for="document-text">文档内容</label>
+              <textarea id="document-text" rows="10" placeholder="粘贴需要参考的品牌资料、产品信息、写作风格或事实边界"></textarea>
+              <div class="editor-actions"><span>内容仅保存在本机。</span><button class="primary-button compact-button" id="save-document" type="button"><i data-lucide="save"></i><span>保存文档</span></button></div>
+              <div id="document-list" class="document-list"></div>
+            </div>
+            <div class="empty-state" id="knowledge-empty">先新建一个知识库，再添加参考文档。</div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page-section" data-section="settings" hidden>
+        <div class="page-heading">
+          <div><p class="eyebrow">MODEL CONNECTIONS</p><h2>AI 接口设置</h2><p>兼容 OpenAI 格式的文本与生图接口，密钥使用系统安全存储加密。</p></div>
+          <span class="security-chip"><i data-lucide="key-round"></i>仅保存在本机</span>
+        </div>
+        <div class="api-grid">
+          <section class="panel api-section">
+            <div class="panel-heading">
+              <div class="panel-heading-title"><span class="setting-icon"><i data-lucide="message-square-text"></i></span><div><h2>文本模型</h2><p>Chat Completions</p></div></div>
+            <button class="ghost-button" data-test-ai="text" type="button"><i data-lucide="test-tube"></i><span>测试模型</span></button>
+            </div>
+            <label class="field-label" for="text-endpoint">接口地址</label>
+            <input class="input-control" id="text-endpoint" placeholder="https://api.example.com/v1/chat/completions">
+            <label class="field-label field-gap" for="text-model">模型 ID</label>
+            <input class="input-control" id="text-model" placeholder="例如：gpt-4.1-mini">
+            <label class="field-label field-gap" for="text-key">API 密钥 <span id="text-key-state">未保存</span></label>
+            <input class="input-control" id="text-key" type="password" placeholder="留空则保留已保存密钥">
+            <section class="api-test-result" id="text-test-result" hidden>
+              <div class="test-result-heading"><div><span class="test-status" id="text-test-status">通过</span><strong>文本测试结果</strong></div><span class="test-duration" id="text-test-duration"></span></div>
+              <div class="test-preview-grid">
+                <div class="test-preview"><div class="test-preview-label">请求预览</div><pre id="text-test-request"></pre></div>
+                <div class="test-preview"><div class="test-preview-label">模型响应</div><pre id="text-test-response"></pre></div>
+              </div>
+            </section>
+          </section>
+          <section class="panel api-section">
+            <div class="panel-heading">
+              <div class="panel-heading-title"><span class="setting-icon"><i data-lucide="image"></i></span><div><h2>生图模型</h2><p>Images Generations</p></div></div>
+            <button class="ghost-button" data-test-ai="image" type="button"><i data-lucide="test-tube"></i><span>测试模型</span></button>
+            </div>
+            <label class="field-label" for="image-endpoint">接口地址</label>
+            <input class="input-control" id="image-endpoint" placeholder="https://api.example.com/v1/images/generations">
+            <label class="field-label field-gap" for="image-model">模型 ID</label>
+            <input class="input-control" id="image-model" placeholder="例如：gpt-image-1">
+            <label class="field-label field-gap" for="image-key">API 密钥 <span id="image-key-state">未保存</span></label>
+            <input class="input-control" id="image-key" type="password" placeholder="留空则保留已保存密钥">
+            <section class="api-test-result" id="image-test-result" hidden>
+              <div class="test-result-heading"><div><span class="test-status" id="image-test-status">通过</span><strong>生图测试结果</strong></div><span class="test-duration" id="image-test-duration"></span></div>
+              <div class="test-preview-grid image-test-grid">
+                <div class="test-preview"><div class="test-preview-label">请求预览</div><pre id="image-test-request"></pre></div>
+                <div class="test-preview"><div class="test-preview-label"><span>模型响应</span><span id="image-test-meta"></span></div><div class="test-image-preview"><img id="image-test-image" alt="生图模型测试结果" hidden></div></div>
+              </div>
+            </section>
+          </section>
+        </div>
+        <div class="settings-actions"><button class="primary-button" id="save-ai-settings" type="button"><i data-lucide="save"></i><span>保存 AI 配置</span></button></div>
+      </section>
+
+      <section class="page-section" data-section="about" hidden>
+        <div class="page-heading"><div><p class="eyebrow">AUTHOR & HOW IT WORKS</p><h2>作者与使用说明</h2><p>作者 Lumos · Copyright © 2026 · 账号登录和最终发布在抖音官方页面完成。</p></div></div>
+        <section class="author-panel" aria-label="作者与版权">
+          <div class="author-monogram" aria-hidden="true">L</div>
+          <div class="author-copy">
+            <p class="eyebrow">CREATOR & COPYRIGHT</p>
+            <h3>Lumos</h3>
+            <p>DouyinCreatorStudio 作者与维护者。项目采用 MIT License，保留作者署名、许可证与 NOTICE 后可自由使用和再分发。</p>
+          </div>
+          <a class="author-link" href="https://github.com/2326815976" target="_blank" rel="noreferrer">
+            <i data-lucide="external-link"></i><span>GitHub @2326815976</span>
+          </a>
+        </section>
+        <div class="about-layout">
+          <article class="about-block"><span class="about-number">01</span><h3>连接创作者中心</h3><p>打开内嵌创作者中心并扫码登录。工作台不会读取或保存账号密码。</p></article>
+          <article class="about-block"><span class="about-number">02</span><h3>核对简报并生成</h3><p>点击热点自动联网补充事实与画面方向，检查简报后一次生成基础信息和连续组图。</p></article>
+          <article class="about-block"><span class="about-number">03</span><h3>人工确认或全自动发布</h3><p>素材与基础信息会自动进入官方表单；默认由你核对后发布，也可以开启一键自动发布完成全流程。</p></article>
+        </div>
+      </section>
+
+      <footer class="footer"><span>抖音创作发布台 v1.1.2 · © 2026 Lumos</span><span>GitHub @2326815976 · 保留作者署名与许可证</span></footer>
+    </main>
+  </div>
+
+  <dialog class="rewrite-dialog" id="rewrite-dialog">
+    <button class="dialog-close" id="rewrite-cancel" type="button" aria-label="关闭"><i data-lucide="x"></i></button>
+    <div class="dialog-icon"><i data-lucide="sparkles"></i></div>
+    <h2>AI 改写<span id="rewrite-field-name"></span></h2>
+    <p>补充修改方向，留空时沿用当前创作简报。</p>
+    <textarea id="rewrite-direction" rows="5" placeholder="例如：更口语一点，保留原意，增加城市生活细节。"></textarea>
+    <div class="dialog-actions">
+      <button class="ghost-button" id="rewrite-dismiss" type="button">取消</button>
+      <button class="primary-button" id="rewrite-confirm" type="button"><i data-lucide="sparkles"></i><span>开始改写</span></button>
+    </div>
+  </dialog>
+
+  <dialog class="rewrite-dialog form-dialog" id="library-dialog">
+    <button class="dialog-close" id="library-dialog-close" type="button" aria-label="关闭"><i data-lucide="x"></i></button>
+    <div class="dialog-icon"><i data-lucide="library"></i></div>
+    <h2>新建知识库</h2>
+    <p>为品牌资料、产品信息或写作风格创建一个独立资料集合。</p>
+    <label class="field-label" for="library-name-input">知识库名称</label>
+    <input class="input-control" id="library-name-input" maxlength="80" placeholder="例如：品牌官方资料">
+    <p class="dialog-error" id="library-dialog-error" hidden></p>
+    <div class="dialog-actions">
+      <button class="ghost-button" id="library-dialog-cancel" type="button">取消</button>
+      <button class="primary-button" id="library-dialog-confirm" type="button"><i data-lucide="plus"></i><span>创建知识库</span></button>
+    </div>
+  </dialog>
+
+  <dialog class="rewrite-dialog confirm-dialog" id="confirm-dialog">
+    <div class="dialog-icon warning"><i data-lucide="triangle-alert"></i></div>
+    <h2 id="confirm-title">确认操作</h2>
+    <p id="confirm-text"></p>
+    <div class="dialog-actions">
+      <button class="ghost-button" id="confirm-cancel" type="button">取消</button>
+      <button class="primary-button danger-button" id="confirm-accept" type="button">确认</button>
+    </div>
+  </dialog>
+
+  <dialog class="image-preview-dialog" id="image-preview-dialog">
+    <div class="image-preview-head">
+      <div><strong id="image-preview-name">作品图片</strong><span id="image-preview-position"></span></div>
+      <button class="image-preview-close" id="image-preview-close" type="button" aria-label="关闭预览"><i data-lucide="x"></i></button>
+    </div>
+    <div class="image-preview-toolbar">
+      <span class="image-preview-toolbar-copy">作品素材</span>
+      <div>
+        <button class="ghost-button" id="image-preview-save" type="button"><i data-lucide="download"></i><span>保存图片</span></button>
+        <button class="ghost-button" id="image-preview-cover" type="button"><i data-lucide="image"></i><span>设为封面</span></button>
+      </div>
+    </div>
+    <div class="image-preview-stage">
+      <button class="image-preview-nav prev" id="image-preview-prev" type="button" aria-label="上一张"><i data-lucide="chevron-left"></i></button>
+      <img id="image-preview-img" alt="作品图片预览">
+      <button class="image-preview-nav next" id="image-preview-next" type="button" aria-label="下一张"><i data-lucide="chevron-right"></i></button>
+    </div>
+  </dialog>
+
+  <script src="/vendor/lucide/lucide.min.js"></script>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

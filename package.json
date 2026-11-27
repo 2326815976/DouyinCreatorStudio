@@ -1,0 +1,102 @@
+{
+  "name": "douyin-publish-studio",
+  "version": "1.1.2",
+  "private": true,
+  "type": "module",
+  "description": "Lumos 开发的抖音图文自动创作与发布工作台",
+  "author": {
+    "name": "Lumos",
+    "url": "https://github.com/2326815976"
+  },
+  "contributors": [
+    {
+      "name": "Lumos",
+      "url": "https://github.com/2326815976"
+    }
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/2326815976/DouyinCreatorStudio.git"
+  },
+  "homepage": "https://github.com/2326815976/DouyinCreatorStudio",
+  "bugs": {
+    "url": "https://github.com/2326815976/DouyinCreatorStudio/issues"
+  },
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "desktop": "electron desktop/main.cjs",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis portable",
+    "test": "npm run test:storage && npm run test:picker && npm run test:main-script && npm run test:ai && npm run test:ui",
+    "test:picker": "node test/image-picker-test.cjs",
+    "test:main-script": "node test/main-script-test.cjs",
+    "test:storage": "node test/storage-test.cjs",
+    "test:ai": "node test/studio-ai-test.cjs",
+    "test:ui": "node test/ui-smoke.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "ipaddr.js": "1.9.1",
+    "lucide": "^1.80.0",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.douyin.creatorstudio",
+    "productName": "抖音创作发布台",
+    "copyright": "Copyright © 2026 Lumos (GitHub: 2326815976)",
+    "asar": true,
+    "compression": "normal",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "desktop/**/*",
+      "public/**/*",
+      "src/**/*",
+      "build/icon.png",
+      "package.json",
+      "LICENSE",
+      "AUTHORS.md",
+      "NOTICE.md",
+      "!test/**",
+      "!tmp/**",
+      "!data/**",
+      "!release/**"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "legalTrademarks": "DouyinCreatorStudio by Lumos",
+      "requestedExecutionLevel": "asInvoker",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "DouyinCreatorStudio-Setup-${version}-${arch}.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "抖音创作发布台",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "DouyinCreatorStudio-Portable-${version}-${arch}.${ext}"
+    }
+  }
+}
